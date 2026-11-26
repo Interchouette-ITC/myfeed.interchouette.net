@@ -1,0 +1,269 @@
+:root {
+  --mf-primary: #27084e;
+  --mf-primary-soft: #54267a;
+  --mf-ink: #292330;
+  --mf-muted: #625b68;
+  --mf-card: #fff;
+  --mf-line: rgba(39, 8, 78, 0.14);
+  --bs-primary: #27084e;
+  --bs-primary-rgb: 39, 8, 78;
+  --bs-link-color: #27084e;
+  --bs-link-color-rgb: 39, 8, 78;
+  --bs-link-hover-color: #54267a;
+  --bs-link-hover-color-rgb: 84, 38, 122;
+}
+
+body.myfeed {
+  background-color: #68547b;
+  background-image:
+    radial-gradient(ellipse 52% 55% at 100% 100%, rgba(255, 255, 255, 0.55), rgba(233, 220, 246, 0.17) 40%, transparent 72%),
+    radial-gradient(ellipse 52% 55% at 0% 100%, rgba(255, 255, 255, 0.55), rgba(233, 220, 246, 0.17) 40%, transparent 72%),
+    radial-gradient(ellipse 80% 80% at 15% 0%, rgba(196, 128, 184, 0.17), transparent 70%),
+    radial-gradient(ellipse 80% 80% at 95% 95%, rgba(102, 110, 156, 0.12), transparent 75%);
+  background-attachment: fixed;
+}
+
+.theme-decor {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.theme-decor__mark-field {
+  position: absolute;
+  left: calc(50% + min(21rem, 50vw - 1rem) - 4rem);
+  top: 42%;
+  width: min(28vw, 20rem);
+  height: min(42vh, 26rem);
+  pointer-events: none;
+  transition: left 0.5s ease, top 0.5s ease, width 0.5s ease, height 0.5s ease;
+}
+
+.theme-decor--shuffle .theme-decor__mark-field {
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  height: auto;
+}
+
+.theme-decor__crab,
+.theme-decor__mark {
+  position: absolute;
+  user-select: none;
+  transition: left 0.5s ease, top 0.5s ease, transform 0.5s ease;
+  animation: theme-decor-float 3.8s ease-in-out infinite;
+}
+
+.theme-decor__crab {
+  color: #ff8a75;
+  font-size: 2rem;
+  line-height: 1;
+  opacity: 0.75;
+  filter: hue-rotate(-18deg) saturate(2.8) brightness(1.05)
+    drop-shadow(0 2px 6px rgb(229 57 53 / 40%));
+}
+
+.theme-decor__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 14px rgb(0 0 0 / 40%));
+  animation-duration: 5s;
+}
+
+.theme-decor__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes theme-decor-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-decor__mark-field,
+  .theme-decor__crab,
+  .theme-decor__mark {
+    animation: none;
+    transition: none;
+  }
+}
+
+.myfeed-shell {
+  position: relative;
+  z-index: 1;
+  max-width: min(66rem, 94vw);
+}
+
+.myfeed-public-header .myfeed-brand {
+  background: none;
+  color: #fff;
+}
+
+.myfeed-public-header .myfeed-tag {
+  color: #eee5f2;
+}
+
+.myfeed-public-header .myfeed-tag a {
+  color: inherit;
+}
+
+.myfeed-public-header {
+  padding: 1rem 1.25rem 1.1rem !important;
+  border: 0 !important;
+  border-radius: 0.5rem;
+  min-height: clamp(14rem, 34vw, 23rem);
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  background: #27084e url("/assets/theme/header.webp") center center / cover no-repeat;
+  box-shadow: 0 8px 22px rgba(22, 4, 48, 0.2);
+}
+
+.myfeed-public-header .myfeed-brand {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.myfeed-public-header .myfeed-tag {
+  grid-row: 3;
+}
+
+.myfeed-public-header .myfeed-nav {
+  grid-row: 1;
+  align-self: start;
+  justify-self: end;
+}
+
+.myfeed-public-header .myfeed-brand,
+.myfeed-public-header .myfeed-tag {
+  text-shadow: 0 2px 4px #160430, 0 0 8px #160430;
+}
+
+.myfeed-public-header .myfeed-nav > a:not(.btn) {
+  color: #fff !important;
+  text-underline-offset: 0.2em;
+}
+
+.myfeed-public-header .myfeed-nav > a:not(.btn):hover {
+  color: #ffd24a !important;
+}
+
+.myfeed-public-header .myfeed-nav > a:not(.btn) {
+  text-shadow: 0 2px 4px #160430, 0 0 8px #160430;
+}
+
+.myfeed-public-header .btn-primary {
+  --bs-btn-color: #27084e;
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: #27084e;
+  --bs-btn-hover-bg: #ffd24a;
+  --bs-btn-hover-border-color: #ffd24a;
+}
+
+.myfeed-public-header .btn-outline-secondary,
+.myfeed-public-header .btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: rgba(255, 255, 255, 0.7);
+  --bs-btn-hover-color: #27084e;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+}
+
+@media (max-width: 380px) {
+  .myfeed-public-header .myfeed-nav {
+    grid-column: 1 / -1;
+  }
+}
+
+.btn-primary {
+  --bs-btn-hover-bg: #3a1868;
+  --bs-btn-hover-border-color: #3a1868;
+  --bs-btn-active-bg: #160430;
+  --bs-btn-active-border-color: #160430;
+}
+
+.btn-outline-primary {
+  --bs-btn-active-bg: #160430;
+  --bs-btn-active-border-color: #160430;
+}
+
+.post-card {
+  color: var(--mf-ink);
+  border-radius: 0.35rem;
+  box-shadow: 0 4px 12px rgba(22, 4, 48, 0.1);
+}
+
+#feed-status,
+[data-feed-end],
+.myfeed-shell > main > section[aria-live] > .text-secondary,
+.myfeed-shell > main.row,
+.myfeed-shell > footer .text-secondary,
+.myfeed-shell > footer a {
+  color: #eee5f2 !important;
+}
+
+#feed-window > [data-feed-load] {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #eee5f2;
+  --bs-btn-hover-color: #27084e;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+}
+
+.myfeed-shell > header:not(.myfeed-public-header) .myfeed-brand {
+  background: none;
+  color: #fff;
+}
+
+.myfeed-shell > header:not(.myfeed-public-header) .myfeed-tag {
+  color: #eee5f2;
+}
+
+.myfeed-shell > header:not(.myfeed-public-header) .myfeed-nav > a:not(.btn) {
+  color: #fff !important;
+}
+
+.myfeed-shell > header:not(.myfeed-public-header) .btn-primary {
+  --bs-btn-color: #27084e;
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: #27084e;
+  --bs-btn-hover-bg: #eee5f2;
+  --bs-btn-hover-border-color: #eee5f2;
+}
+
+.myfeed-shell > header:not(.myfeed-public-header) .btn-outline-secondary,
+.myfeed-shell > header:not(.myfeed-public-header) .btn-outline-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #eee5f2;
+  --bs-btn-hover-color: #27084e;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+}
+
+#feed-status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+[data-feed-end]:not([hidden]) {
+  padding: 1rem 0;
+}
+
+.composer-trigger:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid #54267a;
+  outline-offset: 3px;
+}
+
+.myfeed-shell > header a:focus-visible,
+#feed-window > [data-feed-load]:focus-visible,
+.myfeed-shell > footer a:focus-visible {
+  outline-color: #ffd24a;
+}
