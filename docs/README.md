@@ -1,12 +1,19 @@
 # MyFeed local theme demo
 
-This folder runs the shared MyFeed app from `/opt2/serenade` with its own
-database and a small editable theme.
+This folder runs the published `interchouette/serenade-myfeed` image with its
+own database and a small editable theme. No Serenade source checkout is needed.
 
 ## Run it
 
 ```sh
-docker compose up --build -d
+docker compose up -d
+```
+
+To update the app image later:
+
+```sh
+docker compose pull
+docker compose up -d
 ```
 
 Open <http://127.0.0.1:8081/>. The new database is seeded with the same two
@@ -49,12 +56,14 @@ docker compose down
 
 This leaves the volume intact. `docker compose down -v` deletes it and is not
 needed.
-The app source is built from `/opt2/serenade`; rebuilding the image is only
-needed after Rust or other shared application source changes.
 
 ## Later deployment
 
 This is a local demonstration, not a published deployment. A public host needs
-its own image/build setup, persistent writable storage, strong unique admin
-and CSRF secrets, HTTPS, and a deployment-specific host/port configuration.
+the published app image and the theme files, persistent writable storage,
+strong unique admin and CSRF secrets, HTTPS, and a deployment-specific host/port
+configuration. Compose's local theme mount and named volume are not automatically
+available on Render. Render's free web services cannot use persistent disks and
+lose local SQLite data on restart, redeploy, or spin-down; a paid service with a
+persistent disk is needed to keep this SQLite database.
 Do not use the local demo token or local data directory on a public service.
