@@ -34,7 +34,8 @@ overrides for this example.
 
 The header uses [`../header.webp`](../header.webp), an optimized copy of
 [`../header.png`](../header.png). Replace the WebP file to change the image;
-refresh the page to see it. Theme images are publicly accessible.
+refresh the page to see it. The header image fades in when loaded, unless
+reduced motion is requested. Theme images are publicly accessible.
 
 Edit [`../footer.html`](../footer.html) to change the footer. This trusted HTML
 is loaded at startup, so restart the container to apply changes. It also loads

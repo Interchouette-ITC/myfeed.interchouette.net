@@ -114,13 +114,39 @@ body.myfeed {
 }
 
 .myfeed-public-header {
+  position: relative;
+  isolation: isolate;
   padding: 1rem 1.25rem 1.1rem !important;
   border: 0 !important;
   border-radius: 0.5rem;
   min-height: clamp(14rem, 34vw, 23rem);
   grid-template-rows: minmax(0, 1fr) auto auto;
-  background: #27084e url("/assets/theme/header.webp") center center / cover no-repeat;
+  background: transparent;
   box-shadow: 0 8px 22px rgba(22, 4, 48, 0.2);
+}
+
+.myfeed-public-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url("/assets/theme/header.webp") center center / cover no-repeat;
+}
+
+.myfeed-public-header--image-loaded::before {
+  animation: myfeed-header-fade-in 0.5s ease-out;
+}
+
+@keyframes myfeed-header-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .myfeed-public-header--image-loaded::before {
+    animation: none;
+  }
 }
 
 .myfeed-public-header .myfeed-brand {
