@@ -135,7 +135,7 @@ body.myfeed {
 }
 
 .myfeed-public-header--image-loaded::before {
-  animation: myfeed-header-fade-in 0.5s ease-out;
+  animation: myfeed-header-fade-in 0.2s ease-out;
 }
 
 @keyframes myfeed-header-fade-in {
