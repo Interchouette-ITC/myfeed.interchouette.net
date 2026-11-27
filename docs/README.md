@@ -34,13 +34,14 @@ overrides for this example.
 
 The header uses [`../header.webp`](../header.webp), an optimized copy of
 [`../header.png`](../header.png). Replace the WebP file to change the image;
-refresh the page to see it. The header image fades in when loaded, unless
-reduced motion is requested. Theme images are publicly accessible.
+refresh the page to see it. The app preloads the image when present at startup;
+image caches are revalidated on refresh. Theme images are publicly accessible.
 
 Edit [`../footer.html`](../footer.html) to change the footer. This trusted HTML
 is loaded at startup, so restart the container to apply changes. It also loads
-[`../decor.js`](../decor.js), which shows floating background decorations; click
-the background to reshuffle them. Remove the script tag to disable it. The animation uses
+[`../decor.js`](../decor.js), which adds the Interchouette header link and shows
+floating background decorations; click the background to reshuffle them.
+Remove the script tag to disable both. The animation uses
 [`../rangular-logo.png`](../rangular-logo.png) from Rangular. Remove the
 `MYFEED_FOOTER_FILE` setting to use MyFeed's default footer.
 The browser icon is [`../favicon.ico`](../favicon.ico), alongside the theme

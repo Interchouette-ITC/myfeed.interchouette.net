@@ -6,10 +6,11 @@
     return;
   }
 
-  const headerImage = new Image();
-  headerImage.onload = () => column.classList.add("myfeed-public-header--image-loaded");
-  headerImage.onerror = () => console.error("Could not load the MyFeed header image.");
-  headerImage.src = "/assets/theme/header.webp";
+  const backLink = document.createElement("a");
+  backLink.className = "theme-back-link";
+  backLink.href = "https://interchouette.net/";
+  backLink.textContent = "← Interchouette";
+  column.prepend(backLink);
 
   let sequence = 0;
   let decor;
